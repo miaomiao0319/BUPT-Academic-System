@@ -1,0 +1,24 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+hide methods
+class Student {
+ studentNo
+ name
+}
+class CourseOffering {
+ offeringNo
+ capacity
+ status
+}
+class Enrollment {
+ status
+ enrolledAt
+}
+Student "1" -- "0..*" Enrollment : Makes
+CourseOffering "1" -- "0..*" Enrollment : Has
+@enduml

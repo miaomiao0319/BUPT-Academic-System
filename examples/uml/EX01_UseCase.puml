@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+left to right direction
+actor 学生 as Student
+rectangle 学院教务管理系统 {
+ usecase "查询可选教学班" as U1
+ usecase "学生选课" as U2
+ usecase "学生退课" as U3
+}
+Student -- U1
+Student -- U2
+Student -- U3
+@enduml

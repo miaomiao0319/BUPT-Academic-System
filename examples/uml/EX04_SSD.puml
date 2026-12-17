@@ -1,0 +1,18 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+actor Student
+participant ":System" as System
+Student -> System : getAvailableOfferings()
+activate System
+System --> Student : offeringList
+deactivate System
+Student -> System : enroll(offeringId)
+activate System
+System --> Student : enrollment / business error
+deactivate System
+@enduml

@@ -1,0 +1,9 @@
+PASS SQLite schema and seed
+PASS unique student number
+PASS nonblank constraint
+PASS initialization is idempotent and deleted seed not recreated
+PASS persisted across connection reopen
+PASS XML well-formed (not Maven/FXML runtime validation)
+PASS M0_需求追踪初表.csv: 38 unique rows
+PASS M0_测试计划.csv: 75 unique rows
+PASS file counts: 7 UML references, 5 task sheets, 6 browser mock screenshots

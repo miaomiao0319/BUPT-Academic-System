@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+class EnrollmentService {
+ -rules:List<EnrollmentRule>
+ +enroll(offeringId:long):Enrollment
+}
+interface EnrollmentRule {
+ +validate(context:EnrollmentContext):void
+}
+EnrollmentService --> "1..*" EnrollmentRule
+class OpenRule {
+ +validate(context:EnrollmentContext):void
+}
+OpenRule ..|> EnrollmentRule
+class DuplicateRule {
+ +validate(context:EnrollmentContext):void
+}
+DuplicateRule ..|> EnrollmentRule
+class SameCourseRule {
+ +validate(context:EnrollmentContext):void
+}
+SameCourseRule ..|> EnrollmentRule
+class CapacityRule {
+ +validate(context:EnrollmentContext):void
+}
+CapacityRule ..|> EnrollmentRule
+class TimeConflictRule {
+ +validate(context:EnrollmentContext):void
+}
+TimeConflictRule ..|> EnrollmentRule
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+class EnrollmentService {
+ -store: EnrollmentStore
+ -session: SessionContext
+ -clock: Clock
+ -rules: List<EnrollmentRule>
+ +enroll(offeringId:long):Enrollment
+ +withdraw(offeringId:long):Enrollment
+}
+interface EnrollmentStore {
+ +inTransaction(action:Function<Tx,T>):T
+}
+interface "EnrollmentStore.Tx" as Tx {
+ +findOffering(id:long):Optional
+ +find(studentId:long,offeringId:long):Optional
+ +activeOfferings(studentId:long,semesterId:long):List
+ +activeCount(offeringId:long):int
+ +save(enrollment:Enrollment):void
+}
+class SessionContext {
+ -actorId:long
+ -role:Role
+ +require(expected:Role):void
+}
+interface EnrollmentRule {
+ +validate(context:EnrollmentContext):void
+}
+class Enrollment {
+ -studentId:long
+ -offeringId:long
+ -status:EnrollmentStatus
+ -enrolledAt:Instant
+ +active():boolean
+ +withdraw():Enrollment
+}
+class EnrollmentContext {
+ -target:CourseOffering
+ -existing:Optional<Enrollment>
+ -activeOfferings:List<CourseOffering>
+ -activeCount:int
+}
+class CourseOffering {
+ -id:long
+ -semesterId:long
+ -courseId:long
+ -capacity:int
+ -status:OfferingStatus
+ -slots:List<TimeSlot>
+ +isOpen():boolean
+}
+EnrollmentService --> EnrollmentStore
+EnrollmentService ..> SessionContext
+EnrollmentService --> "1..*" EnrollmentRule
+EnrollmentStore ..> Tx
+EnrollmentRule ..> EnrollmentContext
+EnrollmentService ..> Enrollment
+EnrollmentContext ..> CourseOffering
+@enduml

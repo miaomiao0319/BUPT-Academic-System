@@ -1,0 +1,11 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+[*] --> ENROLLED
+ENROLLED --> WITHDRAWN : withdraw [open]
+WITHDRAWN --> ENROLLED : enroll [all rules valid] / update time
+@enduml

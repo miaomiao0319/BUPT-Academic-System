@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor white
+skinparam monochrome false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #EDF3FA
+skinparam classBorderColor #303C49
+skinparam shadowing false
+actor Student
+participant "service:EnrollmentService" as Service
+participant "store:EnrollmentStore" as Store
+participant "tx:EnrollmentStore.Tx" as Tx
+participant "rule:EnrollmentRule" as Rule
+Student -> Service : enroll(offeringId)
+activate Service
+note right of Service : require(STUDENT); actorId()
+Service -> Store : inTransaction(action)
+activate Store
+note right of Store : executes action(tx)
+Service -> Tx : findOffering(offeringId)
+Tx --> Service : target
+Service -> Tx : find(studentId,offeringId)
+Service -> Tx : activeOfferings(studentId,semesterId)
+Service -> Tx : activeCount(offeringId)
+loop each configured rule, until error
+ Service -> Rule : validate(context)
+ Rule --> Service : return / BusinessException
+end
+alt validation passed
+ note right of Service : create(...) or reactivate(now)
+ Service -> Tx : save(enrollment)
+else failure
+ note right of Store : throw; discard changes
+end
+Store --> Service : enrollment / exception
+deactivate Store
+Service --> Student : enrollment / business error
+deactivate Service
+@enduml

@@ -1,0 +1,4 @@
+Headless Chromium, HTML loaded via Playwright set_content (file:// blocked by sandbox policy).
+PASS: 11 mock pages at 1440x900 and 1280x720; no document-level horizontal overflow; no JS page errors.
+6 screenshots created from actual browser rendering of the HTML prototype.
+These screenshots are NOT JavaFX runtime evidence and do not prove business operations.

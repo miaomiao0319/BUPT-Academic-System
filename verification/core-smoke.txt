@@ -1,0 +1,13 @@
+PASS enroll
+PASS duplicate
+PASS capacity
+PASS time conflict
+PASS same course
+PASS withdraw
+PASS reenroll
+PASS wrong role
+PASS closed
+PASS rollback
+PASS adjacent
+PASS invalid student
+TOTAL PASS 12
